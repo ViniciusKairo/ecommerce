@@ -1,0 +1,456 @@
+/* src/index.css */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-body: #020617;
+  --bg-elevated: #020617;
+  --bg-card: #020617;
+  --border-subtle: #1e293b;
+  --primary: #22c55e;
+  --primary-soft: rgba(34, 197, 94, 0.18);
+  --primary-strong: #16a34a;
+  --text-main: #e5e7eb;
+  --text-muted: #64748b;
+  --text-soft: #94a3b8;
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.15);
+  --warning: #eab308;
+  --warning-soft: rgba(234, 179, 8, 0.15);
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.8);
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #0f172a 0, #020617 40%, #000 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* Layout principal */
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Card central “app” */
+.app-shell {
+  width: 100%;
+  max-width: 1180px;
+  border-radius: 24px;
+  background: radial-gradient(circle at top left, #0b1120 0, #020617 40%, #000 100%);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.app-sidebar {
+  width: 260px;
+  border-right: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: linear-gradient(to bottom, #020617, #000);
+}
+
+.app-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 14px;
+  background: radial-gradient(circle, #22c55e 0, #16a34a 35%, #064e3b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.5), 0 14px 35px rgba(34, 197, 94, 0.45);
+  font-weight: 800;
+  color: white;
+  font-size: 18px;
+}
+
+.app-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-logo-text span:first-child {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.app-logo-text span:last-child {
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+/* Tag Mongo + Redis */
+.app-stack-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  padding: 6px 11px;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.app-stack-tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #22c55e 0, #16a34a 60%, transparent 100%);
+}
+
+/* Menu lateral simples */
+.app-nav {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-nav-button {
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  cursor: pointer;
+  font-size: 12px;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.08s ease;
+}
+
+.app-nav-button:hover {
+  background: rgba(15, 23, 42, 0.95);
+  border-color: rgba(148, 163, 184, 0.6);
+  transform: translateY(-1px);
+}
+
+.app-nav-button--active {
+  background: radial-gradient(circle at top left, #22c55e 0, #16a34a 40%, #15803d 100%);
+  color: #ecfdf5;
+  border-color: rgba(34, 197, 94, 0.9);
+}
+
+.app-nav-button--active .badge-pill {
+  background: rgba(15, 23, 42, 0.85);
+  color: #bbf7d0;
+  border-color: rgba(15, 23, 42, 0.7);
+}
+
+
+.app-nav-button span {
+  font-weight: 500;
+}
+
+/* Pílulas de status */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.badge-pill.success {
+  background: var(--primary-soft);
+  color: #bbf7d0;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+/* Área principal */
+.app-main {
+  flex: 1;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Header principal */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+}
+
+.app-header h1 {
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+.app-header p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.app-header-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.9);
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+/* Botões padrão */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  font-weight: 500;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: radial-gradient(circle at top left, #22c55e 0, #16a34a 40%, #15803d 100%);
+  color: white;
+  box-shadow: 0 10px 25px rgba(34, 197, 94, 0.35);
+}
+
+.btn-primary:hover {
+  border-color: rgba(22, 163, 74, 0.7);
+  box-shadow: 0 15px 35px rgba(34, 197, 94, 0.5);
+}
+
+.btn-ghost {
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--text-soft);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(148, 163, 184, 0.8);
+  color: var(--text-main);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.6);
+}
+
+.btn-danger:hover {
+  background: rgba(248, 113, 113, 0.16);
+}
+
+.btn-warning {
+  background: var(--warning-soft);
+  color: #fef3c7;
+  border-color: rgba(234, 179, 8, 0.7);
+}
+
+.btn-icon-only {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+}
+
+/* Blocos / cards */
+.card {
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  background: radial-gradient(circle at top left, #020617 0, #020617 35%, #020617 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+/* Formulário */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.form-input,
+.form-textarea {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-main);
+  padding: 8px 11px;
+  font-size: 13px;
+  outline: none;
+}
+
+.form-textarea {
+  border-radius: 14px;
+  min-height: 70px;
+  resize: vertical;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: rgba(34, 197, 94, 0.8);
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+}
+
+.form-footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Título do card */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-header h2 {
+  font-size: 15px;
+}
+
+/* Tabela */
+.table-wrapper {
+  margin-top: 6px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table thead {
+  background: rgba(15, 23, 42, 0.98);
+}
+
+.table th,
+.table td {
+  padding: 9px 12px;
+  text-align: left;
+}
+
+.table th {
+  font-weight: 500;
+  color: var(--text-soft);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.table tbody tr {
+  border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+}
+
+.table tbody tr:nth-child(even) {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.table tbody tr:nth-child(odd) {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+.table tbody tr:hover {
+  background: rgba(15, 23, 42, 0.95);
+}
+
+/* Badge de estoque */
+.badge-stock-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(22, 163, 74, 0.1);
+  color: #bbf7d0;
+  border: 1px solid rgba(34, 197, 94, 0.5);
+}
+
+.badge-stock-low {
+  background: rgba(234, 179, 8, 0.1);
+  color: #fef3c7;
+  border: 1px solid rgba(234, 179, 8, 0.6);
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .app-main {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .table {
+    font-size: 12px;
+  }
+}
